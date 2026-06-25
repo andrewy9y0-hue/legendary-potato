@@ -1,0 +1,47 @@
+{
+  "platforms": [
+    { "platform": "ShopeeFood", "fee_rate": 0.28, "orders_today": 18, "sales_today": 1560, "rating": 4.5 },
+    { "platform": "LINE OA / Direct", "fee_rate": 0.03, "orders_today": 12, "sales_today": 1320, "rating": 4.9 },
+    { "platform": "LINE MAN", "fee_rate": 0.30, "orders_today": 0, "sales_today": 0, "rating": 0 },
+    { "platform": "GrabFood", "fee_rate": 0.30, "orders_today": 0, "sales_today": 0, "rating": 0 }
+  ],
+  "menus": [
+    { "menu_name": "Iced Latte", "price": 85, "ingredient_cost": 27, "packaging_cost": 8, "hero_menu": true },
+    { "menu_name": "Matcha Honey", "price": 95, "ingredient_cost": 34, "packaging_cost": 8, "hero_menu": true },
+    { "menu_name": "Americano Set", "price": 109, "ingredient_cost": 30, "packaging_cost": 12, "hero_menu": false },
+    { "menu_name": "Cold Brew Bottle", "price": 120, "ingredient_cost": 38, "packaging_cost": 14, "hero_menu": false }
+  ],
+  "orders": [
+    { "order_id": "SF-1001", "ordered_at": "2026-06-24T11:22:00Z", "platform": "ShopeeFood", "menu": "Iced Latte", "qty": 2, "gross_sales": 170, "status": "new", "rider_wait_min": 3 },
+    { "order_id": "SF-1002", "ordered_at": "2026-06-24T11:25:00Z", "platform": "ShopeeFood", "menu": "Matcha Honey", "qty": 1, "gross_sales": 95, "status": "preparing", "rider_wait_min": 0 },
+    { "order_id": "DR-051", "ordered_at": "2026-06-24T10:05:00Z", "platform": "Direct", "menu": "Cold Brew Bottle", "qty": 1, "gross_sales": 120, "status": "rider handoff", "rider_wait_min": 4 }
+  ],
+  "reviews": [
+    { "review_id": "R-1", "date": "2026-06-24", "platform": "LINE MAN", "rating": 3, "issue_tag": "น้ำแข็งละลาย", "summary": "น้ำแข็งละลายเมื่อมาถึง", "action_owner": "Cara" },
+    { "review_id": "R-2", "date": "2026-06-24", "platform": "GrabFood", "rating": 5, "issue_tag": "ชอบรสชาติ", "summary": "รสชาติดีมาก", "action_owner": "Milo" }
+  ],
+  "daily_profit": [
+    { "date": "2026-06-11", "sales": 6200, "net_profit": 920 },
+    { "date": "2026-06-12", "sales": 5900, "net_profit": 510 },
+    { "date": "2026-06-13", "sales": 7100, "net_profit": 1180 },
+    { "date": "2026-06-14", "sales": 5600, "net_profit": -260 },
+    { "date": "2026-06-15", "sales": 7600, "net_profit": 1320 },
+    { "date": "2026-06-16", "sales": 8300, "net_profit": 1680 },
+    { "date": "2026-06-17", "sales": 6900, "net_profit": 740 },
+    { "date": "2026-06-18", "sales": 8800, "net_profit": 1910 },
+    { "date": "2026-06-19", "sales": 9100, "net_profit": 2140 },
+    { "date": "2026-06-20", "sales": 8700, "net_profit": 1850 },
+    { "date": "2026-06-21", "sales": 9400, "net_profit": 2380 },
+    { "date": "2026-06-22", "sales": 7800, "net_profit": 1210 },
+    { "date": "2026-06-23", "sales": 9900, "net_profit": 2630 },
+    { "date": "2026-06-24", "sales": 10400, "net_profit": 2910 }
+  ],
+  "shopeefood_setup": [
+    { "step": "สมัครและยืนยันร้านใน ShopeeFood Partner", "status": "in_progress", "owner": "Ross", "note": "เช็คเอกสารล่าสุดในระบบ ShopeeFood Partner ของบัญชีจริง", "due_date": "2026-06-25" },
+    { "step": "เตรียมเมนูเปิดร้าน 4 รายการแรก", "status": "todo", "owner": "Mira + Rex", "note": "ใช้ Iced Latte, Matcha Honey, Americano Set, Cold Brew Bottle", "due_date": "2026-06-25" }
+  ],
+  "automation_workflows": [
+    { "priority": 1, "workflow": "Order Notification", "status": "active", "owner": "n8n + LINE", "trigger": "มีออเดอร์ใหม่จาก ShopeeFood/Sheet", "output": "แจ้ง LINE ทันทีพร้อมเมนู ยอดเงิน และ SLA" },
+    { "priority": 2, "workflow": "Sales Dashboard", "status": "ready", "owner": "Ace + Ross", "trigger": "มี order row ใหม่หรือปิดรอบวัน", "output": "สรุปยอดขาย เมนูขายดี กำไรคร่าว ๆ" }
+  ]
+}
